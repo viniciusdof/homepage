@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { ui } from "../../i18n/ui";
 
 import nextIcon from "/public/img/16x16/next.png";
 import pauseIcon from "/public/img/16x16/pause.png";
@@ -11,7 +12,7 @@ import buyIcon from "/public/img/32x32/buy.png";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
-<div class="audio-player h-full flex flex-col bg-be-grey p-1 select-none font-sans" id="audio-player" data-lang={lang}>
+<div class="audio-player h-full flex flex-col bg-be-grey p-1 select-none font-sans" id="audio-player" data-lang={lang} data-strings={JSON.stringify(ui[lang])}>
   <div class="flex justify-between px-2 py-0.5 bg-be-shadow/10 mb-1 border-b border-be-shadow/20">
     <div class="flex items-center gap-1">
       <div class="w-1.5 h-1.5 bg-red-600 border border-black shadow-[0_0_2px_red]"></div>
@@ -106,7 +107,7 @@ const t = useTranslations(lang);
 </div>
 
 <script>
-  import { ui } from "../../i18n/ui";
+  import { setIsolatedText as setSimpleText, setMarqueeText as setLcdText } from "../../scripts/isolatedText";
 
   interface Track {
     title: string;
@@ -122,8 +123,8 @@ const t = useTranslations(lang);
   }
 
   const root = document.getElementById('audio-player')!;
-  const lang = (root.getAttribute('data-lang') || 'pt-br') as keyof typeof ui;
-  const t = (key: string) => (ui[lang] as any)[key] || (ui['pt-br'] as any)[key];
+  const strings = JSON.parse(root.dataset.strings || '{}') as Record<string, string>;
+  const t = (key: string) => strings[key] || key;
 
   const audio = root.querySelector('#audio-engine') as HTMLAudioElement;
   const lcdTrack = root.querySelector('#lcd-track')!;
@@ -156,31 +157,6 @@ const t = useTranslations(lang);
       console.error("Failed to fetch music collection", e);
       setLcdText(lcdTitle, t('player.error'));
     }
-  }
-
-  function setLcdText(el: HTMLElement, text: string) {
-    if (!el.shadowRoot) {
-      const shadow = el.attachShadow({ mode: 'open' });
-      const span = document.createElement('span');
-      span.id = 'inner';
-      span.style.fontFamily = 'inherit';
-      shadow.appendChild(span);
-    }
-    const inner = el.shadowRoot!.getElementById('inner')!;
-    
-    if (inner.textContent === text) return;
-    inner.textContent = text;
-    el.style.animation = 'none';
-    
-    setTimeout(() => {
-      const parent = el.parentElement!;
-      if (inner.scrollWidth > parent.clientWidth) {
-        const diff = inner.scrollWidth - parent.clientWidth;
-        const duration = Math.max(3, diff / 20);
-        el.style.setProperty('--scroll-dist', `-${diff}px`);
-        el.style.animation = `lcd-scroll ${duration}s linear infinite alternate`;
-      }
-    }, 50);
   }
 
   function loadRandomAlbum() {
@@ -342,19 +318,6 @@ const t = useTranslations(lang);
     currentVolume = Math.max(0, currentVolume - 0.1);
     updateVolumeUI();
   });
-
-  function setSimpleText(el: HTMLElement, text: string) {
-    if (!el.shadowRoot) {
-      const shadow = el.attachShadow({ mode: 'open' });
-      const span = document.createElement('span');
-      span.id = 'inner';
-      shadow.appendChild(span);
-    }
-    const inner = el.shadowRoot!.getElementById('inner')!;
-    if (inner.textContent !== text) {
-      inner.textContent = text;
-    }
-  }
 
   audio.addEventListener('timeupdate', () => {
     const m = Math.floor(audio.currentTime / 60);

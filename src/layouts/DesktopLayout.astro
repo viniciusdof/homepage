@@ -6,7 +6,6 @@ import "@fontsource/courier-prime/400.css";
 import Deskbar from "../components/desktop/Deskbar.astro";
 import { languages } from "../i18n/ui";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import faviconPng from "/public/favicon.png";
 import faviconSvg from "/public/favicon.svg";
 
 interface Props {
@@ -22,7 +21,7 @@ const description = t("site.description");
 const pathForLang = (code: string) => (code === "pt-br" ? "/" : `/${code}/`);
 const siteOrigin = Astro.site ?? new URL("https://viniciusdof.com");
 const canonicalURL = new URL(pathForLang(lang), siteOrigin);
-const ogImage = new URL(faviconPng.src, siteOrigin);
+const ogImage = new URL("/img/og-image.png", siteOrigin);
 ---
 
 <!doctype html>

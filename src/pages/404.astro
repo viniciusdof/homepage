@@ -1,0 +1,28 @@
+---
+export const prerender = true;
+
+import DesktopLayout from "../layouts/DesktopLayout.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+Astro.response.status = 404;
+---
+
+<DesktopLayout title="404 — VDoF OS">
+  <div
+    class="be-window absolute bg-be-grey border border-be-black flex flex-col"
+    style="width: 320px; top: 120px; left: 50%; transform: translateX(-50%); z-index: 100;"
+  >
+    <div class="window-tab absolute -top-[24px] -left-[1px] h-[24px] min-w-[120px] bg-red-600 border border-be-black border-b-0 px-2 flex items-center be-window-tab-clip">
+      <div class="window-title font-bold text-white whitespace-nowrap select-none text-[10px]">Kernel Panic — 404</div>
+    </div>
+    <div class="be-window-content-wrapper p-1 flex-1 flex flex-col">
+      <div class="be-window-content bg-be-grey border-2 border-be-shadow p-6 text-center">
+        <p class="font-mono text-sm font-bold mb-2 text-red-600">0x00000404</p>
+        <p class="text-xs mb-4">{t("error.404_message")}</p>
+        <a href="/" class="be-button inline-block">{t("error.404_back")}</a>
+      </div>
+    </div>
+  </div>
+</DesktopLayout>

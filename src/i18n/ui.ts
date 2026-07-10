@@ -78,6 +78,9 @@ export const ui = {
     "profile.loading_8": "SCANNING DISC ROTATION...",
     "site.description":
       "A year 2000 OS simulated in your modern browser just to show a few links. Progress is an illusion.",
+
+    "error.404_message": "This page doesn't exist on this system.",
+    "error.404_back": "Back to Desktop",
   },
   "pt-br": {
     "nav.profile": "Perfil",
@@ -150,6 +153,9 @@ export const ui = {
     "profile.loading_8": "CARREGANDO A SOFRÊNCIA...",
     "site.description":
       "Um sistema operacional de 2000 simulado no seu navegador moderno só para mostrar meia dúzia de links. O progresso é uma ilusão.",
+
+    "error.404_message": "Essa página não existe neste sistema.",
+    "error.404_back": "Voltar para o Desktop",
   },
   es: {
     "nav.profile": "Perfil",
@@ -222,5 +228,8 @@ export const ui = {
     "profile.loading_8": "ESCANEANDO DISCO...",
     "site.description":
       "Un sistema operativo del año 2000 simulado en tu navegador moderno solo para mostrar unos pocos enlaces. El progreso es una ilusión.",
+
+    "error.404_message": "Esta página no existe en este sistema.",
+    "error.404_back": "Volver al Escritorio",
   },
 } as const;

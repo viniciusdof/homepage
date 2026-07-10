@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { ui } from "../../i18n/ui";
 import BeButton from "../core/BeButton.astro";
 import BeWindow from "../core/BeWindow.astro";
 
@@ -39,6 +40,7 @@ const t = useTranslations(lang);
       role="status"
       aria-live="polite"
       aria-label="Last.fm Now Playing Status"
+      data-strings={JSON.stringify(ui[lang])}
     >
       <div
         id="np-content"
@@ -137,23 +139,11 @@ const t = useTranslations(lang);
 </BeWindow>
 
 <script>
-  import { ui } from "../../i18n/ui";
-  const lang = (document.documentElement.lang || "pt-br") as keyof typeof ui;
-  const t = (key: string) =>
-    (ui[lang] as any)[key] || (ui["pt-br"] as any)[key];
+  import { setIsolatedText as setAboutIsolatedText } from "../../scripts/isolatedText";
 
-  function setAboutIsolatedText(el: HTMLElement, text: string) {
-    if (!el.shadowRoot) {
-      const shadow = el.attachShadow({ mode: "open" });
-      const span = document.createElement("span");
-      span.id = "inner";
-      shadow.appendChild(span);
-    }
-    const inner = el.shadowRoot!.getElementById("inner")!;
-    if (inner.textContent !== text) {
-      inner.textContent = text;
-    }
-  }
+  const nowPlayingEl = document.getElementById("now-playing");
+  const strings = JSON.parse(nowPlayingEl?.dataset.strings || "{}") as Record<string, string>;
+  const t = (key: string) => strings[key] || key;
 
   let lastFetchTime = 0;
 

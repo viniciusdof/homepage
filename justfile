@@ -35,6 +35,10 @@ lint:
 format:
     pnpm format
 
+# Regenerate Cloudflare Worker binding types
+cf-typegen:
+    pnpm cf-typegen
+
 # Run type check
 check:
     pnpm exec astro check

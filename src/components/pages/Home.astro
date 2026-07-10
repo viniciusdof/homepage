@@ -1,23 +1,13 @@
 ---
-export const prerender = true;
-
-export function getStaticPaths() {
-  return [
-    { params: { lang: undefined } }, // pt-br — locale padrão, sem prefixo (prefixDefaultLocale: false)
-    { params: { lang: "en" } },
-    { params: { lang: "es" } },
-  ];
-}
-
-import DesktopIcon from "../../components/desktop/DesktopIcon.astro";
-import AboutWindow from "../../components/windows/AboutWindow.astro";
-import CreditsWindow from "../../components/windows/CreditsWindow.astro";
-import GuestbookWindow from "../../components/windows/GuestbookWindow.astro";
-import MusicWindow from "../../components/windows/MusicWindow.astro";
-import SocialsWindow from "../../components/windows/SocialsWindow.astro";
-import StatsWindow from "../../components/windows/StatsWindow.astro";
-import TrashWindow from "../../components/windows/TrashWindow.astro";
-import XEyesWindow from "../../components/windows/XEyesWindow.astro";
+import DesktopIcon from "../desktop/DesktopIcon.astro";
+import AboutWindow from "../windows/AboutWindow.astro";
+import CreditsWindow from "../windows/CreditsWindow.astro";
+import GuestbookWindow from "../windows/GuestbookWindow.astro";
+import MusicWindow from "../windows/MusicWindow.astro";
+import SocialsWindow from "../windows/SocialsWindow.astro";
+import StatsWindow from "../windows/StatsWindow.astro";
+import TrashWindow from "../windows/TrashWindow.astro";
+import XEyesWindow from "../windows/XEyesWindow.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import DesktopLayout from "../../layouts/DesktopLayout.astro";
 
