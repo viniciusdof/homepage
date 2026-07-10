@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { logError } from "../../../../../../lib/logger";
 
 export const GET: APIRoute = async ({ params }) => {
   const { subdomain, type, slug } = params;
@@ -20,7 +21,7 @@ export const GET: APIRoute = async ({ params }) => {
       },
     });
   } catch (err) {
-    console.error(err);
+    logError("api/music/album.GET", err);
     return new Response(JSON.stringify({ error: "Failed to fetch album info from Bandfeed" }), {
       status: 500,
     });

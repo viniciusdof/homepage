@@ -1,13 +1,14 @@
 import { initGlobalDrag } from "./drag";
+import { Z_LAYERS } from "./stacking";
 
-let zCounter = 100;
+let zCounter: number = Z_LAYERS.WINDOW_MIN;
 
 export function focusWindow(el: HTMLElement) {
   if (el.classList.contains("focused") && el.style.zIndex === String(zCounter)) {
     return;
   }
 
-  zCounter = Math.min(zCounter + 1, 9999);
+  zCounter = Math.min(zCounter + 1, Z_LAYERS.WINDOW_MAX);
   el.style.zIndex = String(zCounter);
 
   for (const w of document.querySelectorAll(".be-window")) {

@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { logError } from "../../lib/logger";
 
 export const GET: APIRoute = async () => {
   try {
@@ -17,7 +18,7 @@ export const GET: APIRoute = async () => {
       headers: { "content-type": "application/json" },
     });
   } catch (err) {
-    console.error(err);
+    logError("api/stats.GET", err);
     return new Response(JSON.stringify({ error: "Failed to fetch stats" }), {
       status: 500,
       headers: { "content-type": "application/json" },
@@ -46,7 +47,7 @@ export const POST: APIRoute = async () => {
       headers: { "content-type": "application/json" },
     });
   } catch (err) {
-    console.error(err);
+    logError("api/stats.POST", err);
     return new Response(JSON.stringify({ error: "Failed to increment stats" }), {
       status: 500,
       headers: { "content-type": "application/json" },

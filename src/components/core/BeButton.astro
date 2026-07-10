@@ -1,22 +1,19 @@
 ---
-interface Props {
-  id?: string;
-  class?: string;
-  href?: string;
-  target?: string;
-  [key: string]: any;
-}
+import type { HTMLAttributes } from "astro/types";
 
-const { id, class: className, href, target, ...rest } = Astro.props;
-const Tag = href ? "a" : "button";
+type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & { href?: string };
+
+const { class: className, href, ...rest } = Astro.props;
 ---
 
-<Tag
-  id={id}
-  href={href}
-  target={target}
-  class:list={["be-button", className]}
-  {...rest}
->
-  <slot />
-</Tag>
+{
+  href ? (
+    <a href={href} class:list={["be-button", className]} {...(rest as HTMLAttributes<"a">)}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class:list={["be-button", className]} {...(rest as HTMLAttributes<"button">)}>
+      <slot />
+    </button>
+  )
+}

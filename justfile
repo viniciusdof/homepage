@@ -43,8 +43,12 @@ cf-typegen:
 check:
     pnpm exec astro check
 
-# Run lint, format, and type check
-validate: lint format check
+# Check that all i18n locales have the same set of keys
+check-i18n:
+    pnpm check-i18n
+
+# Run lint, format, type check, and i18n parity
+validate: lint format check check-i18n
 
 # Clean up build artifacts and cache
 clean:

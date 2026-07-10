@@ -1,3 +1,5 @@
+import { Z_LAYERS } from "./stacking";
+
 interface StickyNote {
   id: string;
   content: string;
@@ -8,7 +10,7 @@ interface StickyNote {
 
 const COLORS = ["#fff9c4", "#c8e6c9", "#bbdefb", "#f8bbd0", "#ffe0b2"];
 const STORAGE_KEY = "vdof_sticky_notes";
-let _z = 500;
+let _z: number = Z_LAYERS.STICKY_NOTE_MIN;
 
 function load(): StickyNote[] {
   try {
@@ -80,7 +82,7 @@ export function initStickyNotes() {
     handle.addEventListener("mousedown", (e) => {
       if ((e.target as HTMLElement).classList.contains("sn-close")) return;
       dragging = el;
-      _z++;
+      _z = Math.min(_z + 1, Z_LAYERS.STICKY_NOTE_MAX);
       el.style.zIndex = String(_z);
       ox = e.clientX - el.offsetLeft;
       oy = e.clientY - el.offsetTop;
@@ -102,7 +104,7 @@ export function initStickyNotes() {
     });
 
     el.addEventListener("mousedown", () => {
-      _z++;
+      _z = Math.min(_z + 1, Z_LAYERS.STICKY_NOTE_MAX);
       el.style.zIndex = String(_z);
     });
   }

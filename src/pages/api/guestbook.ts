@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { logError } from "../../lib/logger";
 
 export const GET: APIRoute = async () => {
   try {
@@ -24,7 +25,7 @@ export const GET: APIRoute = async () => {
       { status: 200 },
     );
   } catch (err) {
-    console.error(err);
+    logError("api/guestbook.GET", err);
     return new Response(JSON.stringify({ error: "Failed to fetch entries" }), { status: 500 });
   }
 };

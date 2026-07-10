@@ -2,40 +2,41 @@
 import { Image } from "astro:assets";
 import { languages } from "../../i18n/ui";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { Z_LAYERS } from "../../scripts/stacking";
 import beLogoIcon from "/public/img/32x32/Be-logo-icon.png";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
-<div id="deskbar" class="fixed top-0 right-0 w-[160px] bg-be-grey border-l border-b border-be-black p-1 z-[1000] flex items-center gap-[5px] shadow-[inset_1px_1px_var(--be-white),0_2px_5px_rgba(0,0,0,0.2)] h-[40px]">
+<div id="deskbar" class="fixed top-0 right-0 w-[160px] bg-be-grey border-l border-b border-be-black p-1 flex items-center gap-[5px] shadow-[inset_1px_1px_var(--be-white),0_2px_5px_rgba(0,0,0,0.2)] h-[40px]" style={`z-index: ${Z_LAYERS.DESKBAR};`}>
   <div class="deskbar-tray bg-[#f0f0f0] border border-be-shadow shadow-[inset_1px_1px_var(--be-black)] h-[32px] flex-grow flex items-center justify-center px-2 overflow-hidden">
     <div id="clock" class="font-mono text-[11px] font-bold w-[65px] text-center" style="font-variant-numeric: tabular-nums; contain: layout paint;">00:00:00</div>
   </div>
   
-  <div id="be-menu-btn" class="w-[32px] h-[32px] bg-[#dcdcdc] border border-be-shadow flex items-center justify-center cursor-pointer shadow-[1px_1px_var(--be-black),inset_1px_1px_var(--be-white)] active:shadow-[inset_1px_1px_var(--be-black)] shrink-0 overflow-hidden" role="button" aria-label="Menu" tabindex="0">
+  <button type="button" id="be-menu-btn" class="w-[32px] h-[32px] bg-[#dcdcdc] border border-be-shadow flex items-center justify-center cursor-pointer shadow-[1px_1px_var(--be-black),inset_1px_1px_var(--be-white)] active:shadow-[inset_1px_1px_var(--be-black)] shrink-0 overflow-hidden" aria-label="Menu">
     <Image src={beLogoIcon} alt="BeOS" width={24} height={24} class="w-6 h-6" loading="eager" />
-  </div>
+  </button>
 </div>
 
-<div id="be-menu" class="fixed top-[45px] right-[10px] bg-be-grey border border-be-black shadow-[2px_2px_5px_rgba(0,0,0,0.5)] z-[2000] w-[140px] hidden select-none py-1">
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="about">
+<div id="be-menu" class="fixed top-[45px] right-[10px] bg-be-grey border border-be-black shadow-[2px_2px_5px_rgba(0,0,0,0.5)] w-[140px] hidden select-none py-1" style={`z-index: ${Z_LAYERS.DESKBAR_MENU};`}>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="about">
     <span>{t("nav.profile")}</span>
-  </div>
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="socials">
+  </button>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="socials">
     <span>{t("nav.socials")}</span>
-  </div>
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="music">
+  </button>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="music">
     <span>{t("nav.music")}</span>
-  </div>
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="guestbook">
+  </button>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="guestbook">
     <span>{t("nav.guestbook")}</span>
-  </div>
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="stats">
+  </button>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="stats">
     <span>{t("nav.stats")}</span>
-  </div>
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="xeyes">
+  </button>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="xeyes">
     <span>{t("nav.xeyes")}</span>
-  </div>
+  </button>
   
   <hr class="border-t border-be-shadow my-1 mx-0" />
   
@@ -52,18 +53,18 @@ const t = useTranslations(lang);
 
   <hr class="border-t border-be-shadow my-1 mx-0" />
 
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" id="new-note-menu-item">
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" id="new-note-menu-item">
     <span>{t("nav.new_note")}</span>
-  </div>
+  </button>
 
   <hr class="border-t border-be-shadow my-1 mx-0" />
 
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="credits">
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="credits">
     <span>{t("nav.credits")}</span>
-  </div>
-  <div class="be-menu-item px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="trash">
+  </button>
+  <button type="button" class="be-menu-item block w-full text-left px-[15px] py-[4px] cursor-pointer hover:bg-[#3366cc] hover:text-white" data-window="trash">
     <span>{t("nav.trash")}</span>
-  </div>
+  </button>
 </div>
 
 <script>

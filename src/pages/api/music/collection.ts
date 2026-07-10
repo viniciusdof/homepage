@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { logError } from "../../../lib/logger";
 
 export const GET: APIRoute = async () => {
   try {
@@ -14,7 +15,7 @@ export const GET: APIRoute = async () => {
       },
     });
   } catch (err) {
-    console.error(err);
+    logError("api/music/collection.GET", err);
     return new Response(JSON.stringify({ error: "Failed to fetch collection from Bandfeed" }), {
       status: 500,
     });

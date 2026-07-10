@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { logError } from "../../lib/logger";
 
 export const GET: APIRoute = async () => {
   const LASTFM_API_KEY = env.LASTFM_API_KEY || import.meta.env.LASTFM_API_KEY;
@@ -39,7 +40,7 @@ export const GET: APIRoute = async () => {
       },
     );
   } catch (err) {
-    console.error(err);
+    logError("api/lastfm.GET", err);
     return new Response(JSON.stringify({ error: "Failed to fetch" }), { status: 500 });
   }
 };

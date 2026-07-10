@@ -1,3 +1,5 @@
+import { Z_LAYERS } from "./stacking";
+
 export function initScreenSaver(timeout = 60_000) {
   if ((window as any).__screenSaverInitialized) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -10,8 +12,7 @@ export function initScreenSaver(timeout = 60_000) {
   let animFrame: number | null = null;
 
   const overlay = document.createElement("div");
-  overlay.style.cssText =
-    "position:fixed;inset:0;background:#000;z-index:99998;display:none;cursor:none;";
+  overlay.style.cssText = `position:fixed;inset:0;background:#000;z-index:${Z_LAYERS.PANIC_AND_SCREENSAVER};display:none;cursor:none;`;
 
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "display:block;";

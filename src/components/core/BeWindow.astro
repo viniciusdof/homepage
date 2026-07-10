@@ -1,4 +1,6 @@
 ---
+import { Z_LAYERS } from "../../scripts/stacking";
+
 interface Props {
   id: string;
   title: string;
@@ -29,18 +31,17 @@ const positionStyle = left ? `left: ${left};` : right ? `right: ${right};` : "le
 <div
   id={`window-${id}`}
   class="be-window absolute bg-be-grey border border-be-black flex-col pointer-events-auto"
-  style={`width: ${width}; height: ${height}; top: ${top}; ${positionStyle} display: ${initialVisible ? "flex" : "none"}; z-index: 100; box-shadow: 1px 1px var(--be-white), -1px -1px var(--be-shadow);`}
+  style={`width: ${width}; height: ${height}; top: ${top}; ${positionStyle} display: ${initialVisible ? "flex" : "none"}; z-index: ${Z_LAYERS.WINDOW_MIN}; box-shadow: 1px 1px var(--be-white), -1px -1px var(--be-shadow);`}
   role="dialog"
   aria-labelledby={`window-title-${id}`}
 >
   <div class="window-tab absolute -top-[24px] -left-[1px] h-[24px] min-w-[120px] bg-[#cbcbcb] border border-be-black border-b-0 px-2 flex items-center cursor-move z-10 be-window-tab-clip">
-    <div
+    <button
+      type="button"
       class="be-window-close absolute left-[6px] top-[5px] w-[12px] h-[12px] bg-inherit border border-be-black shadow-[inset:1px_1px_var(--be-white)] cursor-pointer hover:shadow-[inset:1px_1px_var(--be-black)] focus-visible:outline-2 focus-visible:outline-be-yellow focus-visible:outline-offset-1"
       data-close={id}
-      role="button"
       aria-label="Close window"
-      tabindex="0"
-    ></div>
+    ></button>
     <div id={`window-title-${id}`} class="window-title font-bold text-be-black whitespace-nowrap select-none ml-6 mr-8">{title}</div>
   </div>
 

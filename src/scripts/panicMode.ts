@@ -1,3 +1,5 @@
+import { Z_LAYERS } from "./stacking";
+
 export function triggerPanic() {
   const desktop = document.getElementById("desktop");
   if (!desktop) {
@@ -21,7 +23,8 @@ export function triggerPanic() {
   for (let i = 0; i < 20; i++) {
     const error = document.createElement("div");
     error.className =
-      "be-window panic-window absolute bg-be-grey border border-be-black z-[9999] p-1 flex flex-col shadow-2xl focused animate-bob";
+      "be-window panic-window absolute bg-be-grey border border-be-black p-1 flex flex-col shadow-2xl focused animate-bob";
+    error.style.zIndex = String(Z_LAYERS.PANIC_AND_SCREENSAVER);
 
     const width = isMobile ? 120 + Math.random() * 60 : 200;
     const height = isMobile ? 80 + Math.random() * 40 : 120;

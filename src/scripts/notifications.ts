@@ -1,7 +1,9 @@
-let _z = 8000;
+import { Z_LAYERS } from "./stacking";
+
+let _z: number = Z_LAYERS.NOTIFICATION_MIN;
 
 export function showNotification(title: string, message: string, duration = 4000) {
-  _z++;
+  _z = Math.min(_z + 1, Z_LAYERS.NOTIFICATION_MAX);
   const notif = document.createElement("div");
   notif.style.cssText = [
     "position:fixed",

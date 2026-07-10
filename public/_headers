@@ -1,0 +1,5 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.bcbits.com https://lastfm.freetls.fastly.net; connect-src 'self'; media-src 'self' https://*.bcbits.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
