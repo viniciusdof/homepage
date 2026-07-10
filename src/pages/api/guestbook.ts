@@ -1,14 +1,23 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { isAllowedColor } from "../../scripts/guestbookColors";
+
+const MAX_NAME_LENGTH = 40;
+const MAX_MSG_LENGTH = 280;
+
+function jsonResponse(status: number, body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
+}
 
 export const GET: APIRoute = async () => {
   try {
     const db = (env as any).guestbook_db;
 
     if (db) {
-      const { results } = await db
-        .prepare("SELECT * FROM entries ORDER BY id DESC LIMIT 50")
-        .all();
+      const { results } = await db.prepare("SELECT * FROM entries ORDER BY id DESC LIMIT 50").all();
 
       return new Response(JSON.stringify(results), { status: 200 });
     }
@@ -32,25 +41,49 @@ export const GET: APIRoute = async () => {
 };
 
 export const POST: APIRoute = async ({ request }) => {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const { name, msg, color } = body;
+    body = await request.json();
+  } catch {
+    return jsonResponse(400, { error: "Invalid JSON body" });
+  }
 
-    const db = (env as any).guestbook_db;
+  if (typeof body !== "object" || body === null) {
+    return jsonResponse(400, { error: "Invalid body" });
+  }
+
+  const { name, msg, color } = body as Record<string, unknown>;
+
+  if (typeof msg !== "string") {
+    return jsonResponse(400, { error: "msg is required" });
+  }
+  const safeMsg = msg.trim();
+  if (safeMsg.length === 0 || safeMsg.length > MAX_MSG_LENGTH) {
+    return jsonResponse(400, { error: `msg must be between 1 and ${MAX_MSG_LENGTH} characters` });
+  }
+
+  const safeName =
+    typeof name === "string" && name.trim().length > 0
+      ? name.trim().slice(0, MAX_NAME_LENGTH)
+      : "Anonymous";
+
+  const safeColor = isAllowedColor(color) ? color : "#000";
+
+  try {
+    const db = (env as any).guestbook_db; // (env as any) fica assim de propósito — ver P6 na Fase 2
     const date = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
     if (db) {
       await db
         .prepare("INSERT INTO entries (name, msg, color, date) VALUES (?, ?, ?, ?)")
-        .bind(name, msg, color, date)
+        .bind(safeName, safeMsg, safeColor, date)
         .run();
-
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return jsonResponse(201, { success: true });
     }
 
-    return new Response(JSON.stringify({ success: true, mock: true }), { status: 201 });
+    return jsonResponse(201, { success: true, mock: true });
   } catch (err) {
     console.error(err);
-    return new Response(JSON.stringify({ error: "Failed to save entry" }), { status: 500 });
+    return jsonResponse(500, { error: "Failed to save entry" });
   }
 };

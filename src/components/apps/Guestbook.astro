@@ -1,21 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { ALLOWED_NAME_COLORS } from "../../scripts/guestbookColors";
 import sendIcon from "/public/img/16x16/send.png";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const colors = [
-  "#000",
-  "#d32f2f",
-  "#388e3c",
-  "#1976d2",
-  "#f57c00",
-  "#7b1fa2",
-  "#c2185b",
-  "#0097a7",
-];
+const colors = ALLOWED_NAME_COLORS;
 ---
 <div class="guestbook-app h-full flex flex-col bg-be-grey p-1 select-none" id="guestbook-app" data-lang={lang}>
   <div class="bg-gradient-to-r from-be-blue to-be-yellow p-1 mb-1 shadow-sm border border-black/20 text-center overflow-hidden flex whitespace-nowrap">
@@ -97,6 +89,7 @@ const colors = [
 <script>
   import { ui } from "../../i18n/ui";
   import { showNotification } from "../../scripts/notifications";
+  import { isAllowedColor } from "../../scripts/guestbookColors";
 
   const root = document.getElementById('guestbook-app')!;
   const lang = (root.getAttribute('data-lang') || 'pt-br') as keyof typeof ui;
@@ -215,64 +208,126 @@ const colors = [
     nameInput.value = '';
   });
 
+  interface GuestEntry {
+    name: string;
+    msg: string;
+    color?: string;
+    date: string;
+  }
+
+  function renderEmptyState(): HTMLElement {
+    const empty = document.createElement('div');
+    empty.className = 'flex flex-col items-center justify-center h-full p-8 text-be-shadow/40 italic';
+    const icon = document.createElement('span');
+    icon.className = 'text-4xl mb-4 grayscale opacity-30';
+    icon.textContent = '📪';
+    const p = document.createElement('p');
+    p.className = 'text-xs';
+    p.textContent = t('guestbook.no_messages');
+    empty.append(icon, p);
+    return empty;
+  }
+
+  function renderEntry(e: GuestEntry): HTMLElement {
+    const row = document.createElement('div');
+    row.className = 'entry-row p-4 border-b border-be-shadow/10 bg-white/40 hover:bg-white/60 transition-colors relative overflow-hidden';
+
+    const header = document.createElement('div');
+    header.className = 'flex justify-between items-baseline mb-1';
+
+    const left = document.createElement('div');
+    left.className = 'flex items-center gap-2';
+
+    const safeColor = isAllowedColor(e.color) ? e.color : '#000';
+
+    const dot = document.createElement('div');
+    dot.className = 'w-1.5 h-1.5 rounded-full';
+    dot.style.background = safeColor;
+
+    const name = document.createElement('span');
+    name.className = 'font-bold text-[12px] uppercase tracking-tight';
+    name.style.color = safeColor;
+    name.textContent = e.name;
+
+    left.append(dot, name);
+
+    const date = document.createElement('span');
+    date.className = 'text-[8px] text-be-shadow font-mono opacity-60';
+    date.textContent = e.date;
+
+    header.append(left, date);
+
+    const msgEl = document.createElement('div');
+    msgEl.className = 'text-[11px] leading-snug text-be-black break-words font-mono';
+    appendFormattedMsg(msgEl, e.msg);
+
+    row.append(header, msgEl);
+    return row;
+  }
+
   async function load() {
     try {
       const res = await fetch('/api/guestbook');
       const entries = await res.json();
-      
+
       if (entriesList) {
         if (!Array.isArray(entries) || entries.length === 0) {
-          entriesList.innerHTML = `
-            <div class="flex flex-col items-center justify-center h-full p-8 text-be-shadow/40 italic">
-              <span class="text-4xl mb-4 grayscale opacity-30">📪</span>
-              <p class="text-xs">${t('guestbook.no_messages')}</p>
-            </div>`;
+          entriesList.replaceChildren(renderEmptyState());
           return;
         }
-        
-        entriesList.innerHTML = entries.map((e: any) => `
-            <div class="entry-row p-4 border-b border-be-shadow/10 bg-white/40 hover:bg-white/60 transition-colors relative overflow-hidden">
-              <div class="flex justify-between items-baseline mb-1">
-                <div class="flex items-center gap-2">
-                  <div class="w-1.5 h-1.5 rounded-full" style="background:${e.color || '#000'}"></div>
-                  <span class="font-bold text-[12px] uppercase tracking-tight" style="color:${e.color || '#000'}">${e.name}</span>
-                </div>
-                <span class="text-[8px] text-be-shadow font-mono opacity-60">${e.date}</span>
-              </div>
-              <div class="text-[11px] leading-snug text-be-black break-words font-mono">${formatMsg(e.msg)}</div>
-            </div>
-          `).join('');
+
+        entriesList.replaceChildren(...entries.map(renderEntry));
       }
     } catch (e) {
       console.error("Failed to load guestbook entries", e);
       if (entriesList) {
-        entriesList.innerHTML = `<div class="p-8 text-center text-red-600 font-bold">${t('guestbook.critical_error')}</div>`;
+        const err = document.createElement('div');
+        err.className = 'p-8 text-center text-red-600 font-bold';
+        err.textContent = t('guestbook.critical_error');
+        entriesList.replaceChildren(err);
       }
     }
   }
 
-  function formatMsg(msg: string) {
-    const div = document.createElement('div');
-    div.textContent = msg;
-    let escaped = div.innerHTML;
-    
-    const colorRegex = /\[c=([^\]]+)\](.*?)\[\/c\]/g;
-    escaped = escaped.replace(colorRegex, (_, color, text) => {
-      return `<span style="color: ${color}">${text}</span>`;
-    });
+  const EMOTICON_RENDERERS: Record<string, () => Node> = {
+    ':-)': () => Object.assign(document.createElement('b'), { textContent: ':-)' }),
+    ':-D': () => Object.assign(document.createElement('b'), { textContent: ':-D' }),
+    '<3': () => Object.assign(document.createElement('span'), { className: 'text-red-600', textContent: '❤' }),
+    '(Y)': () => Object.assign(document.createElement('span'), { className: 'text-blue-600', textContent: '👍' }),
+  };
 
-    const emojis: Record<string, string> = {
-      ':-)': '<b>:-)</b>',
-      ':-D': '<b>:-D</b>',
-      '<3': '<span class="text-red-600">❤</span>',
-      '(Y)': '<span class="text-blue-600">👍</span>',
-    };
-    
-    for (const key of Object.keys(emojis)) {
-      escaped = escaped.replaceAll(key, emojis[key]);
+  const EMOTICON_PATTERN = new RegExp(
+    Object.keys(EMOTICON_RENDERERS).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g',
+  );
+
+  function appendTextWithEmoticons(container: Node, text: string) {
+    let lastIndex = 0;
+    for (const match of text.matchAll(EMOTICON_PATTERN)) {
+      if (match.index! > lastIndex) container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      container.appendChild(EMOTICON_RENDERERS[match[0]]());
+      lastIndex = match.index! + match[0].length;
     }
-    
-    return escaped;
+    if (lastIndex < text.length) container.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+
+  function appendFormattedMsg(container: HTMLElement, msg: string) {
+    const colorTagPattern = /\[c=([^\]]+)\](.*?)\[\/c\]/g;
+    let lastIndex = 0;
+
+    for (const match of msg.matchAll(colorTagPattern)) {
+      if (match.index! > lastIndex) appendTextWithEmoticons(container, msg.slice(lastIndex, match.index));
+
+      const [, rawColor, innerText] = match;
+      const span = document.createElement('span');
+      if (isAllowedColor(rawColor)) span.style.color = rawColor;
+      appendTextWithEmoticons(span, innerText);
+      container.appendChild(span);
+
+      lastIndex = match.index! + match[0].length;
+    }
+
+    if (lastIndex < msg.length) appendTextWithEmoticons(container, msg.slice(lastIndex));
   }
 
   sendBtn?.addEventListener('click', async () => {
@@ -303,7 +358,7 @@ const colors = [
       }
     } catch (e) {
       console.error("Failed to send guestbook entry", e);
-      alert(t('guestbook.error'));
+      showNotification('VDoF OS', t('guestbook.error'));
     } finally {
       sendBtn.disabled = false;
       sendBtn.innerHTML = originalContent;

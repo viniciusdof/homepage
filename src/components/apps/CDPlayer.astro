@@ -220,23 +220,31 @@ const t = useTranslations(lang);
   }
 
   function renderPlaylist() {
-    playlistEl.innerHTML = currentTracks.map((t, i) => `
-      <div class="playlist-item p-1.5 flex gap-2 items-center hover:bg-be-blue hover:text-white cursor-pointer text-[10px] font-mono ${i === currentTrackIdx ? 'bg-be-blue text-white' : ''}" data-idx="${i}">
-        <span class="w-4 text-center opacity-50">${t.number || i+1}</span>
-        <span class="flex-1 truncate">${t.title}</span>
-      </div>
-    `).join('');
+    playlistEl.replaceChildren(...currentTracks.map((track, i) => {
+      const item = document.createElement('div');
+      item.className = `playlist-item p-1.5 flex gap-2 items-center hover:bg-be-blue hover:text-white cursor-pointer text-[10px] font-mono ${i === currentTrackIdx ? 'bg-be-blue text-white' : ''}`;
+      item.dataset.idx = String(i);
 
-    root.querySelectorAll('.playlist-item').forEach(el => {
-      el.addEventListener('click', () => {
-        currentTrackIdx = parseInt(el.getAttribute('data-idx')!);
-        const track = currentTracks[currentTrackIdx];
+      const num = document.createElement('span');
+      num.className = 'w-4 text-center opacity-50';
+      num.textContent = String(track.number || i + 1);
+
+      const title = document.createElement('span');
+      title.className = 'flex-1 truncate';
+      title.textContent = track.title;
+
+      item.append(num, title);
+
+      item.addEventListener('click', () => {
+        currentTrackIdx = i;
         if (track?.url) {
           audio.src = track.url;
           audio.play().catch(e => console.error("Playback blocked", e));
         }
       });
-    });
+
+      return item;
+    }));
   }
 
   function updateTransportUI() {

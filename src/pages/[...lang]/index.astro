@@ -1,4 +1,14 @@
 ---
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined } }, // pt-br — locale padrão, sem prefixo (prefixDefaultLocale: false)
+    { params: { lang: "en" } },
+    { params: { lang: "es" } },
+  ];
+}
+
 import DesktopIcon from "../../components/desktop/DesktopIcon.astro";
 import AboutWindow from "../../components/windows/AboutWindow.astro";
 import CreditsWindow from "../../components/windows/CreditsWindow.astro";

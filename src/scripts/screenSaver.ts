@@ -1,5 +1,8 @@
 export function initScreenSaver(timeout = 60_000) {
   if ((window as any).__screenSaverInitialized) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
   (window as any).__screenSaverInitialized = true;
 
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -26,8 +29,9 @@ export function initScreenSaver(timeout = 60_000) {
     const fontSize = 14;
     const cols = Math.floor(canvas.width / fontSize);
     const drops: number[] = Array(cols).fill(1);
-    const chars =
-      "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF@#$%&".split("");
+    const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF@#$%&".split(
+      "",
+    );
 
     function draw() {
       ctx.fillStyle = "rgba(0,0,0,0.05)";

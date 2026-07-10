@@ -1,6 +1,10 @@
 ---
 import "../styles/global.css";
+import "@fontsource/arimo/400.css";
+import "@fontsource/arimo/700.css";
+import "@fontsource/courier-prime/400.css";
 import Deskbar from "../components/desktop/Deskbar.astro";
+import { languages } from "../i18n/ui";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import faviconPng from "/public/favicon.png";
 import faviconSvg from "/public/favicon.svg";
@@ -14,7 +18,11 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const description = t("site.description");
-const ogImage = new URL(faviconPng.src, Astro.url);
+
+const pathForLang = (code: string) => (code === "pt-br" ? "/" : `/${code}/`);
+const siteOrigin = Astro.site ?? new URL("https://viniciusdof.com");
+const canonicalURL = new URL(pathForLang(lang), siteOrigin);
+const ogImage = new URL(faviconPng.src, siteOrigin);
 ---
 
 <!doctype html>
@@ -25,15 +33,21 @@ const ogImage = new URL(faviconPng.src, Astro.url);
     
     <title>{title}</title>
     <meta name="description" content={description} />
-    
+
+    <link rel="canonical" href={canonicalURL} />
+    {Object.keys(languages).map((code) => (
+      <link rel="alternate" hreflang={code} href={new URL(pathForLang(code), siteOrigin)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL("/", siteOrigin)} />
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
 
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImage} />
@@ -63,13 +77,6 @@ const ogImage = new URL(faviconPng.src, Astro.url);
 </html>
 
 <style is:global>
-  .beos-desktop {
-    background-color: var(--be-blue);
-    background-image: radial-gradient(var(--be-black) 1px, transparent 0);
-    background-size: 4px 4px;
-    background-position: 0 0, 2px 2px;
-  }
-
   @media (max-width: 640px) {
     .desktop {
       display: grid !important;

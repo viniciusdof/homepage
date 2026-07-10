@@ -194,6 +194,13 @@ export function initXEyes(container: HTMLElement) {
 
     container.dispatchEvent(new CustomEvent("xeyes-blink"));
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pupils.forEach((p) => {
+        p.style.transform = "translate(0, -3px)";
+      });
+      return;
+    }
+
     function loop() {
       if (!dancing) return;
       dancePhase += 0.04;
@@ -244,21 +251,25 @@ export function initXEyes(container: HTMLElement) {
   document.addEventListener("music-state", onMusicState);
 
   if (windowEl) {
-    windowEl.addEventListener("window-closed", () => {
-      document.removeEventListener("mousemove", onMouseMove);
-      document.removeEventListener("touchmove", onTouchMove);
-      document.documentElement.removeEventListener("mouseleave", setEvilMode);
-      window.removeEventListener("blur", setEvilMode);
-      document.removeEventListener("mouseenter", onMouseEnter);
-      document.removeEventListener("music-state", onMusicState);
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      if (danceRafId) {
-        cancelAnimationFrame(danceRafId);
-        danceRafId = null;
-      }
-    }, { once: true });
+    windowEl.addEventListener(
+      "window-closed",
+      () => {
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("touchmove", onTouchMove);
+        document.documentElement.removeEventListener("mouseleave", setEvilMode);
+        window.removeEventListener("blur", setEvilMode);
+        document.removeEventListener("mouseenter", onMouseEnter);
+        document.removeEventListener("music-state", onMusicState);
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (danceRafId) {
+          cancelAnimationFrame(danceRafId);
+          danceRafId = null;
+        }
+      },
+      { once: true },
+    );
   }
 }

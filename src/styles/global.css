@@ -8,6 +8,9 @@
   --color-be-white: #ffffff;
   --color-be-black: #000000;
   --color-be-link: #3366cc;
+
+  --font-sans: "Arimo", sans-serif;
+  --font-mono: "Courier Prime", monospace;
 }
 
 :root {
@@ -232,4 +235,15 @@
 
 [x-cloak] {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
