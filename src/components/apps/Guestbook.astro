@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 
 const colors = ALLOWED_NAME_COLORS;
 ---
-<div class="guestbook-app h-full flex flex-col bg-be-grey p-1 select-none" id="guestbook-app" data-lang={lang} data-strings={JSON.stringify(ui[lang])}>
+<div class="guestbook-app h-full min-h-0 flex flex-col bg-be-grey p-1 select-none" id="guestbook-app" data-lang={lang} data-strings={JSON.stringify(ui[lang])}>
   <div class="bg-gradient-to-r from-be-blue to-be-yellow p-1 mb-1 shadow-sm border border-black/20 text-center overflow-hidden flex whitespace-nowrap">
     <div class="scrolling-text text-[10px] font-bold text-white drop-shadow-md uppercase tracking-widest inline-block px-4">
       {t('guestbook.sync')} ~~~ Welcome ~~~ Bem-vindo ~~~ ¡Bienvenidos! ~~~ {t('guestbook.sync')} ~~~ Welcome ~~~ Bem-vindo ~~~ ¡Bienvenidos!
@@ -25,7 +25,7 @@ const colors = ALLOWED_NAME_COLORS;
     <span>{t('guestbook.network')}</span>
   </div>
 
-  <div class="be-inset m-1 bg-[#fff8e1] flex-1 overflow-y-auto custom-scrollbar relative border-2 border-be-shadow" id="entries-list">
+  <div class="be-inset m-1 bg-[#fff8e1] flex-1 min-h-0 overflow-y-auto custom-scrollbar relative border-2 border-be-shadow" id="entries-list">
     <div class="p-8 text-center text-be-shadow italic text-xs animate-pulse">
       <div class="mb-2">⌛</div>
       {t('guestbook.sync')}
