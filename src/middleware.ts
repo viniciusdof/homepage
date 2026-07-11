@@ -1,9 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
 
-// Confirmed via direct API inspection: Bandcamp serves cover art and audio streams from
-// numbered bcbits.com nodes (collection API returned f4.bcbits.com; Bandcamp's own docs
-// recommend allowing the whole *.bcbits.com family since the node number isn't stable).
-// Last.fm serves track art from its Fastly-backed CDN, lastfm.freetls.fastly.net.
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
