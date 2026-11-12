@@ -11,9 +11,13 @@ for (const locale of rest) {
   const extra = [...keys].filter((k) => !referenceKeys.has(k));
   if (missing.length || extra.length) {
     ok = false;
-    console.error(`Locale "${locale}" diverge de "${first}": faltando [${missing.join(", ")}], sobrando [${extra.join(", ")}]`);
+    console.error(
+      `Locale "${locale}" diverge de "${first}": faltando [${missing.join(", ")}], sobrando [${extra.join(", ")}]`,
+    );
   }
 }
 
-if (!ok) process.exit(1);
+if (!ok) {
+  process.exit(1);
+}
 console.log("i18n parity OK");

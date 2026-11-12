@@ -1,7 +1,9 @@
 import { Z_LAYERS } from "./stacking";
 
 export function initScreenSaver(timeout = 60_000) {
-  if ((window as any).__screenSaverInitialized) return;
+  if ((window as any).__screenSaverInitialized) {
+    return;
+  }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -20,13 +22,19 @@ export function initScreenSaver(timeout = 60_000) {
   document.body.appendChild(overlay);
 
   function start() {
-    if (active) return;
+    if (active) {
+      return;
+    }
+    const context = canvas.getContext("2d");
+    if (!context) {
+      return;
+    }
+    const ctx: CanvasRenderingContext2D = context;
     active = true;
     overlay.style.display = "block";
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const ctx = canvas.getContext("2d")!;
     const fontSize = 14;
     const cols = Math.floor(canvas.width / fontSize);
     const drops: number[] = Array(cols).fill(1);
@@ -56,7 +64,9 @@ export function initScreenSaver(timeout = 60_000) {
   }
 
   function stop() {
-    if (!active) return;
+    if (!active) {
+      return;
+    }
     active = false;
     overlay.style.display = "none";
     if (animFrame !== null) {
@@ -67,8 +77,12 @@ export function initScreenSaver(timeout = 60_000) {
   }
 
   function reset() {
-    if (timer) clearTimeout(timer);
-    if (!active) timer = setTimeout(start, timeout);
+    if (timer) {
+      clearTimeout(timer);
+    }
+    if (!active) {
+      timer = setTimeout(start, timeout);
+    }
   }
 
   document.addEventListener("mousemove", reset, { passive: true });

@@ -12,7 +12,9 @@ export function initXEyes(container: HTMLElement) {
   let danceRafId: number | null = null;
 
   const updateEyes = (mouseX: number, mouseY: number) => {
-    if (dancing) return;
+    if (dancing) {
+      return;
+    }
 
     if (document.getElementById("desktop")?.classList.contains("panic-shake")) {
       return;
@@ -176,7 +178,9 @@ export function initXEyes(container: HTMLElement) {
   };
 
   function startDancing() {
-    if (dancing) return;
+    if (dancing) {
+      return;
+    }
     dancing = true;
     container.classList.add("dancing");
     container.classList.remove("dizzy", "evil", "tearing");
@@ -202,7 +206,9 @@ export function initXEyes(container: HTMLElement) {
     }
 
     function loop() {
-      if (!dancing) return;
+      if (!dancing) {
+        return;
+      }
       dancePhase += 0.04;
       const r = 9;
       pupils.forEach((pupil, i) => {
@@ -217,7 +223,9 @@ export function initXEyes(container: HTMLElement) {
   }
 
   function stopDancing() {
-    if (!dancing) return;
+    if (!dancing) {
+      return;
+    }
     dancing = false;
     container.classList.remove("dancing");
 
@@ -239,8 +247,11 @@ export function initXEyes(container: HTMLElement) {
 
   const onMusicState = (e: Event) => {
     const playing = (e as CustomEvent).detail?.playing ?? false;
-    if (playing) startDancing();
-    else stopDancing();
+    if (playing) {
+      startDancing();
+    } else {
+      stopDancing();
+    }
   };
 
   document.addEventListener("mousemove", onMouseMove);

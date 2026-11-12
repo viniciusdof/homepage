@@ -66,7 +66,9 @@ export function initStickyNotes() {
   (window as any).__stickyNotesInitialized = true;
 
   const desktop = document.querySelector(".desktop") as HTMLElement;
-  if (!desktop) return () => {};
+  if (!desktop) {
+    return () => {};
+  }
 
   let notes = load();
   let dragging: HTMLElement | null = null;
@@ -74,13 +76,18 @@ export function initStickyNotes() {
   let oy = 0;
 
   function bind(el: HTMLElement) {
-    const id = el.dataset.id!;
+    const id = el.dataset.id;
+    if (!id) {
+      return;
+    }
     const handle = el.querySelector(".sn-handle") as HTMLElement;
     const body = el.querySelector(".sn-body") as HTMLElement;
     const closeBtn = el.querySelector(".sn-close") as HTMLElement;
 
     handle.addEventListener("mousedown", (e) => {
-      if ((e.target as HTMLElement).classList.contains("sn-close")) return;
+      if ((e.target as HTMLElement).classList.contains("sn-close")) {
+        return;
+      }
       dragging = el;
       _z = Math.min(_z + 1, Z_LAYERS.STICKY_NOTE_MAX);
       el.style.zIndex = String(_z);
@@ -92,6 +99,7 @@ export function initStickyNotes() {
     body.addEventListener("input", () => {
       const note = notes.find((n) => n.id === id);
       if (note) {
+        // biome-ignore lint/performance/useDomNodeTextContent: Preserve visual line breaks from contenteditable input.
         note.content = body.innerText || "";
         save(notes);
       }
@@ -110,7 +118,9 @@ export function initStickyNotes() {
   }
 
   function render() {
-    for (const el of desktop.querySelectorAll(".sticky-note")) el.remove();
+    for (const el of desktop.querySelectorAll(".sticky-note")) {
+      el.remove();
+    }
     for (const note of notes) {
       const el = createEl(note);
       desktop.appendChild(el);
@@ -119,17 +129,20 @@ export function initStickyNotes() {
   }
 
   document.addEventListener("mousemove", (e) => {
-    if (!dragging) return;
+    if (!dragging) {
+      return;
+    }
     dragging.style.left = `${e.clientX - ox}px`;
     dragging.style.top = `${e.clientY - oy}px`;
   });
 
   document.addEventListener("mouseup", () => {
-    if (dragging) {
-      const note = notes.find((n) => n.id === dragging!.dataset.id);
+    const dragged = dragging;
+    if (dragged) {
+      const note = notes.find((n) => n.id === dragged.dataset.id);
       if (note) {
-        note.x = dragging.offsetLeft;
-        note.y = dragging.offsetTop;
+        note.x = dragged.offsetLeft;
+        note.y = dragged.offsetTop;
         save(notes);
       }
       dragging = null;

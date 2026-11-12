@@ -7,7 +7,7 @@ A year 2000 OS simulated in your modern browser just to show a few links. Progre
 ## Features (or bugs, who knows)
 
 - **Pseudo-BeOS Interface**: A desktop experience that peaked in 1998. Modern UX is a nightmare. btw i was born in 1999.
-- **System Monitor**: A high-tech LCD widget to track the "Online" users (actually is visitors count, but i like the word "Online").
+- **System Monitor**: A high-tech LCD widget that displays the visitor count.
 - **Interactive Time-Wasters**:
   - **Bandcamp Player**: Streams my personal collection because I'm too cool for Spotify.
   - **Digital Guestbook**: A place to scream into the void.

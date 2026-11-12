@@ -36,7 +36,7 @@ const t = useTranslations(lang);
             >
             <span
               class="text-[9px] text-be-yellow/40 uppercase font-bold italic"
-              >Online</span
+              >{t("stats.total")}</span
             >
           </div>
         </div>
@@ -90,13 +90,14 @@ const t = useTranslations(lang);
 
   async function updateStats() {
     try {
-      const hasCounted = sessionStorage.getItem("counted_visit");
-      const res = await fetch("/api/stats", hasCounted ? undefined : { method: "POST" });
+      const res = await fetch("/api/stats", { method: "POST" });
+      if (!res.ok) {
+        throw new Error(`Stats request failed: ${res.status}`);
+      }
       const data = await res.json();
       const countEl = document.getElementById("visitor-count");
-      if (countEl && data.visitors) {
+      if (countEl && typeof data.visitors === "number") {
         setIsolatedText(countEl, String(data.visitors).padStart(6, "0"), { inheritFont: true });
-        sessionStorage.setItem("counted_visit", "true");
       }
     } catch (e) {
       console.error("Failed to load stats", e);

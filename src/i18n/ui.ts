@@ -40,6 +40,7 @@ export const ui = {
     "trash.button": "Empty Trash",
 
     "stats.visitors": "Visitors",
+    "stats.total": "Total",
     "stats.load": "System Load",
 
     "credits.title": "VDoF OS",
@@ -115,6 +116,7 @@ export const ui = {
     "trash.button": "Esvaziar Lixeira",
 
     "stats.visitors": "Visitantes",
+    "stats.total": "Total",
     "stats.load": "Carga do Sistema",
 
     "credits.title": "VDoF OS",
@@ -190,6 +192,7 @@ export const ui = {
     "trash.button": "Vaciar Papelera",
 
     "stats.visitors": "Visitantes",
+    "stats.total": "Total",
     "stats.load": "Carga del Sistema",
 
     "credits.title": "VDoF OS",
