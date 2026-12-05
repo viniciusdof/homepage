@@ -4,7 +4,7 @@ const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://*.bcbits.com https://lastfm.freetls.fastly.net",
+  "img-src 'self' https://*.bcbits.com https://lastfm.freetls.fastly.net https://lastfm-img.freetls.fastly.net",
   "connect-src 'self'",
   "media-src 'self' https://*.bcbits.com",
   "frame-ancestors 'none'",
